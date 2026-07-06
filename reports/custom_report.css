@@ -1,0 +1,256 @@
+/* Dark theme overlay for pytest-html — loaded after the built-in stylesheet,
+   so these rules win on equal specificity without needing !important. */
+
+:root {
+  --bg: #0d1117;
+  --bg-raised: #151b23;
+  --bg-inset: #010409;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text-dim: #8b949e;
+  --accent: #58a6ff;
+  --green: #3fb950;
+  --green-bg: rgba(63, 185, 80, 0.15);
+  --red: #f85149;
+  --red-bg: rgba(248, 81, 73, 0.15);
+  --orange: #d29922;
+  --orange-bg: rgba(210, 153, 34, 0.15);
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  animation: fade-in 0.35s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2, p, a {
+  color: var(--text);
+}
+
+h1#title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(90deg, var(--accent), #a371f7 60%, var(--green));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+a {
+  color: var(--accent);
+}
+a:hover {
+  color: #79c0ff;
+}
+
+/******************************
+ * ENVIRONMENT TABLE
+ ******************************/
+#environment {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+#environment td {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-raised);
+  color: var(--text);
+}
+#environment tr:nth-child(odd) td {
+  background-color: #1c2128;
+}
+#environment td:first-child {
+  color: var(--text-dim);
+  font-weight: 600;
+  width: 120px;
+}
+
+/******************************
+ * RESULT COLORS -> BADGES
+ ******************************/
+span.passed, .passed .col-result {
+  color: var(--green);
+  font-weight: 600;
+}
+span.skipped, span.xfailed, span.rerun,
+.skipped .col-result, .xfailed .col-result, .rerun .col-result {
+  color: var(--orange);
+  font-weight: 600;
+}
+span.error, span.failed, span.xpassed,
+.error .col-result, .failed .col-result, .xpassed .col-result {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.controls .filters span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-right: 4px;
+  display: inline-block;
+}
+.controls .filters span.passed { background: var(--green-bg); }
+.controls .filters span.failed,
+.controls .filters span.error { background: var(--red-bg); }
+.controls .filters span.skipped,
+.controls .filters span.xfailed,
+.controls .filters span.rerun { background: var(--orange-bg); }
+
+/******************************
+ * SUMMARY
+ ******************************/
+.summary__data {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+p.run-count {
+  font-size: 15px;
+  font-weight: 600;
+}
+p.filter {
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.summary__reload__button {
+  background: var(--green);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.summary__reload__button:hover {
+  background: #56d364;
+  transform: translateY(-1px);
+}
+
+.filters button, .collapse button {
+  color: var(--accent);
+  text-decoration: none;
+  border-radius: 4px;
+  padding: 2px 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.filters button:hover, .collapse button:hover {
+  color: #fff;
+  background: rgba(88, 166, 255, 0.15);
+}
+
+/******************************
+ * RESULTS TABLE
+ ******************************/
+#results-table {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  color: var(--text);
+}
+#results-table th,
+#results-table td {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+}
+#results-table th {
+  background: var(--bg-inset);
+  color: var(--text);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.results-table-row {
+  background: var(--bg-raised);
+  animation: row-in 0.25s ease-out both;
+}
+@keyframes row-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.results-table-row:nth-child(even) {
+  background: #1c2128;
+}
+.results-table-row:hover td.col-result,
+.results-table-row:hover td.col-testId,
+.results-table-row:hover td.col-duration {
+  background: #21262d;
+}
+
+.collapsible td:not(.col-links) {
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.collapsible td:not(.col-links):hover::after {
+  color: var(--accent);
+}
+
+.sortable.desc:after {
+  border-color: var(--accent) transparent transparent transparent;
+}
+.sortable.asc:after {
+  border-top-color: transparent;
+  border-color: transparent transparent var(--accent) transparent;
+}
+
+/******************************
+ * LOG / EXTRAS
+ ******************************/
+.logwrapper, .logwrapper .logexpander {
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.logwrapper .log {
+  color: #c9d1d9;
+  border: none;
+  font-family: "Cascadia Code", "Courier New", Courier, monospace;
+}
+.logwrapper .logexpander {
+  color: var(--text-dim);
+}
+.logwrapper .logexpander:hover {
+  color: #fff;
+  border-color: var(--accent);
+}
+.log span.error {
+  color: var(--red);
+  font-weight: 600;
+}
+
+div.media {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-inset);
+}
+
+/******************************
+ * SCROLLBARS
+ ******************************/
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #484f58;
+}
