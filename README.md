@@ -1,7 +1,7 @@
 # Selenium Test Automation Framework (Python + Pytest + Page Object Model)
 
 A modular, reusable UI **and** API test-automation framework built to mirror the
-kind of structure used on real QA engineering teams — Page Object Model, a reusable
+kind of structure used on real QA engineering teams, Page Object Model, a reusable
 WebDriver factory, config-driven test data, BDD-style scenarios, and HTML reporting.
 
 Built to demonstrate SDET fundamentals: framework design, reusability, clear
